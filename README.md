@@ -18,7 +18,7 @@ within the 30 days after the snapshot, likeliest first.
 For each eligible game it fits a log-linear trend to the **nonzero tail** of its
 14 daily visit counts (leading zeros are pre-release days; a one-day spike is
 winsorized away so it cannot fake growth), damps the growth rate by fit
-quality, caps it at 15%/day, and projects the next 30 days geometrically.
+quality, caps it at 15%/day (18%/day for a well-estimated steep slope), and projects the next 30 days geometrically. The projection level uses the winsorized last-3-day mean, and a sharply falling recent slope zeroes the credited rate.
 The score is `log10(projected / needed)` plus small favorites-share and
 session-length bonuses — staying power shows, noisily, in both.
 
@@ -26,14 +26,14 @@ Two gates protect the score:
 
 - **Empty-list gate:** if no game scores at least 0.65, the answer is `[]`.
   On a week where nothing broke out, any pick scores 0 and only `[]` scores 1.
-- **Viral loosening:** if 8+ games score at least 0.3 the week looks viral
+- **Viral loosening:** if 6+ games score at least 0.3 the week looks viral
   (11–18 breakouts, denominator fixed at 10 ranks), so the per-pick threshold
   drops to 0.3 and the list fills up to 10. Otherwise only games above 0.65
   are listed — never padded to 10.
 
 ## Results on the 12 practice snapshots
 
-Mean nDCG-style score **0.685**, **11/12 pass at the 0.4 bar**, all 3
+Mean nDCG-style score **0.751** (v2; v1 scored 0.685), **11/12 pass at the 0.4 bar**, all 3
 no-breakout weeks correctly answered with an empty list. The naive baseline
 (top-10 eligible by last-day visits) scores 0.059 and passes 0/12. See
 BUILD-NOTES.md in the competition directory for the full analysis.
